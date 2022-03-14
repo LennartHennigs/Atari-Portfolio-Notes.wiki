@@ -57,7 +57,7 @@ L. Hennigs, 03/22
 - The addon parallel interface is needed to (initally) get data on your portfolio, as it has a built in data transfer programm for the parallel port.
 - The Protocol is described on the [PofoWiki](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German). It is not really parallel, as it only uses a two data lines.
 - There used to be a DOS programm called `FT.COM` to transfer data but more modern version is [Transfolio (Github)](https://github.com/skudi/transfolio) that runs on Linux and a Raspberry Pi.
-- As parallel (D-SUB 26) ports are kind of rare nowadays But they do allow you to send data.
+- As parallel (D-SUB 25) ports are kind of rare nowadays But they do allow you to send data.
 
 ## The Serial Interface 
 - The serial interface is also an addon interface.
