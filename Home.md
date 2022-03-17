@@ -1,7 +1,7 @@
 # Notes about the Atari Portfolio
 
 I discovered the Atari Portfolio in late 2022. 
-I know, I am a bit late.
+It's a bit late, I know.
 As of now up-to-date information are hard to find online as quite a few sites have disappeared. Plus, computers and technology have also changed since 1989. Thus, I started to take some notes and look for information online. These are my notes. Maybe they are helpful to you, too.\
 Enjoy...
 
@@ -112,13 +112,13 @@ Bios Version | Comment
 ## The AUTOEXEC.BAT
 - The `AUTOEXEC.BAT` can be on drive C or on drive A (i.e. a memory card)
 - Recommended `AUTOEXEC.BAT`:
-```
-@echo off
-prompt=$p$g
-a:\update
-a:\portdiv
-cls
-app
+    ```
+    @echo off
+    prompt=$p$g
+    a:\update
+    a:\portdiv
+    cls
+    app
 ```
 
 ## The DOS Operating System
@@ -127,7 +127,7 @@ app
 - It is compatible vur some files are missing:
     - `SORT.COM`
     - `DEBUG.COM`
-- The Portfolio also offers some addition commands such as 
+- The Portfolio also offers some additional commands such as 
     - `VER` 
     - `OFF` &rarr; turns off the display
     - `APP` &rarr; shows the main menu (similar to Atari + Z)
@@ -157,32 +157,30 @@ app
 - The simplest way is to use a Raspberry Pi (e.g. a [Zero WH](https://www.amazon.com/Raspberry-Pi-Raspberry-PI-ZeroW-Zero-W/dp/B07C7FHJDX/)), a [DB25 Male Breakout Adapter](https://www.amazon.com/CERRXIAN-Connector-Terminal-Breakout-Plastic/dp/B07JPB3CJR), and a few [male-female breadboard wires](https://www.amazon.com/Elegoo-EL-CP-004-Multicolored-Breadboard-arduino/dp/B01EV70C78/).
 - First, install Raspbian Pi Buster Lite (not the current one, Bullseye) and 
 - Next, download and complile [Transfolio](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German) using the following steps:
-
-```
-sudo apt-get update
-sudo apt-get upgrade
-sudo apt-get install git git-core
-sudo apt install wiringpi=2.50
-git clone https://github.com/skudi/transfolio.git
-cd transfolio
-make rpfolio
-chmod +x rpfolio
-sudo cp rpfolio /usr/local/bin/
-cd 
-sudo rm -r transfolio
-```
+    ```
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo apt-get install git git-core
+    sudo apt install wiringpi=2.50
+    git clone https://github.com/skudi/transfolio.git
+    cd transfolio
+    make rpfolio
+    chmod +x rpfolio
+    sudo cp rpfolio /usr/local/bin/
+    cd 
+    sudo rm -r transfolio
+    ```
 
 - You now have a *rpfolio* command on the Pi
 - Consider [installing Samba](https://www.raspberrypi.com/documentation/computers/remote-access.html#installing-samba-support) to create a shared network folder on the Pi
 - Wire the Raspberry Pi to the DB25 connector
-
-[Pi Pin](https://pinout.xyz/) | DB Pin
----|---
-GPIO 4 | 3
-GND (#9) | 25
-GPIO 17 | 2
-GPIO 27 | 12
-GPIO 22 | 12
+    [Pi Pin](https://pinout.xyz/) | DB Pin
+    ---|---
+    GPIO 4 | 3
+    GND (#9) | 25
+    GPIO 17 | 2
+    GPIO 27 | 12
+    GPIO 22 | 12
 
 - Turn on the Portfolio, enter the *System / Data Transfer / Server* mode and type in `rpfolio` on the Pi to get the help text
 - Copy data!
