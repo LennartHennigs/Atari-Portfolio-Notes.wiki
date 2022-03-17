@@ -151,6 +151,43 @@ app
 - Set `DATE` and `TIME`.
 - Remember to backup your data on drive A, too. The battery of your memory card will also run out!
     
+
+## Transfering Data using a Raspberry Pi
+- As modern computers don't have a parallel port, data transfer has become the major obstacle for using the Portfolio.
+- The simplest way is to use a Raspberry Pi (e.g. a [Zero WH](https://www.amazon.com/Raspberry-Pi-Raspberry-PI-ZeroW-Zero-W/dp/B07C7FHJDX/)), a [DB25 Male Breakout Adapter](https://www.amazon.com/CERRXIAN-Connector-Terminal-Breakout-Plastic/dp/B07JPB3CJR), and a few [male-female breadboard wires](https://www.amazon.com/Elegoo-EL-CP-004-Multicolored-Breadboard-arduino/dp/B01EV70C78/).
+- First, install Raspbian Pi Buster Lite (not the current one, Bullseye) and 
+- Next, download and complile [Transfolio](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German) using the following steps:
+
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install git git-core
+sudo apt install wiringpi=2.50
+git clone https://github.com/skudi/transfolio.git
+cd transfolio
+make rpfolio
+chmod +x rpfolio
+sudo cp rpfolio /usr/local/bin/
+cd 
+sudo rm -r transfolio
+```
+
+- You now have a *rpfolio* command on the Pi
+- Consider [installing Samba](https://www.raspberrypi.com/documentation/computers/remote-access.html#installing-samba-support) to create a shared network folder on the Pi
+- Wire the Raspberry Pi to the DB25 connector
+
+[Pi Pin](https://pinout.xyz/) | DB Pin
+---|---
+GPIO 4 | 3
+GND (#9) | 25
+GPIO 17 | 2
+GPIO 27 | 12
+GPIO 22 | 12
+
+- Turn on the Portfolio, enter the *System / Data Transfer / Server* mode and type in `rpfolio` on the Pi to get the help text
+- Copy data!
+
+
 # Links
 
 ## Official Manuals
