@@ -1,6 +1,6 @@
 # Notes about the Atari Portfolio
 
-I discovered the Atari Portfolio in late 2022. 
+I discovered the [Atari Portfolio](https://en.wikipedia.org/wiki/Atari_Portfolio) in late 2022. 
 It's a bit late, I know.
 As of now up-to-date information are hard to find online as quite a few sites have disappeared. Plus, computers and technology have also changed since 1989. Thus, I started to take some notes and look for information online. These are my notes. Maybe they are helpful to you, too.\
 Enjoy...
