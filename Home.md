@@ -206,6 +206,7 @@ Bios Version | Comment
 - [Serial Interface](https://archive.org/details/atariportfolioserialinterfacemanual1989german) (German)
 - [Memory Expander Plus](https://archive.org/details/atariportfoliomemoryexpanderplusmanual1989)
 - [Memory Card Manual](https://archive.org/details/atariportfoliomemorycardmanual1989)
+- [Power Basic Card Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991)
 - [Chess Card Manual](https://archive.org/details/atariportfoliochesscardmanual1991)
 - [Atari Portfolio Technical Reference Guide](https://archive.org/details/atari-portfolio-technical-reference-guide)
 
