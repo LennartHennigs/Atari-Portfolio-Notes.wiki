@@ -77,7 +77,7 @@ L. Hennigs, 03/22
 - Third-party cards went up to 4MB.
 - These are your "external" drives, i.e. drive A.
 - There is no way to read a BEE card with modern computers.
-- There used to be a "PC Card Reader" ([PC Card Drive HPC-301](https://retrostuff.org/2022/10/09/atari-portfolio-pc-card-drive-hpc-301/)), but that came with its own ISA card that needs Win 9x and dedicated drivers. 
+- There used to be a "Card Reader" ([PC Card, Drive HPC-301](https://retrostuff.org/2022/10/09/atari-portfolio-pc-card-drive-hpc-301/)), but that came with its own ISA card that needs Win 9x and dedicated drivers. 
 - But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
 - The coin battery in the standard cards is a CR-2016.
 
