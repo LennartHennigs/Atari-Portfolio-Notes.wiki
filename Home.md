@@ -50,23 +50,23 @@ L. Hennigs, 03/22
 ## The Power Adapter
 
 - A non-standard power adapter should provide 6V and 1A
-- It has a 2.5mm barrel jack. The tip's polarity: positive, with GND outside.
+- It has a 2.5mm barrel jack. The tip's polarity is positive, with GND outside.
 - Reversing the polarity will fry your Portfolio.
+
+## ROM
+- The Portfolio has 256 KB of ROM.
+- It contains the OS, the built-in applications, and the DOS commands.
 
 ## RAM
 
 - The Portfolio comes with 128k RAM.
 - It is mapped as drive C.
-- 4k of the RAM is taken by the display, at least 8K is used as a ramdisk, ...
+- 4k of the RAM is taken by the display, and at least 8K is used as a ramdisk, ...
 - ...usually there is less than 100k available for programs.
 - As soon as the Portfolio loses power, all data on drive C will be lost.
 - Therefore a memory card (a drive A) is crucial for your inner peace.
 - There is a modification to extend the RAM to 512k (see below).
-- There is a memory expansion unit (HPC-104) that adds 256K and another memory card slot. But it's bulky and also kind of rare nowadays.
-
-## ROM
-- The Portfolio has 256 KB of ROM.
-- It contains the OS, the built-in applications and the DOS commands.
+- There is a memory expansion ([Memory Expander+, HPC-104](https://www.atari-computermuseum.de/hpc_peri.htm#hpc104)) that adds 256K and another memory card slot. But it's bulky and also kind of rare nowadays.
 
 ## Memory Cards
 
@@ -77,9 +77,9 @@ L. Hennigs, 03/22
 - Third-party cards went up to 4MB.
 - These are your "external" drives, i.e. drive A.
 - There is no way to read a BEE card with modern computers.
-- There used to be a "PC Card Reader" (**PC Card Drive HPC-301**), but that came with its own ISA card that needs Win 9x and dedicated drivers. 
+- There used to be a "PC Card Reader" ([PC Card Drive HPC-301](https://retrostuff.org/2022/10/09/atari-portfolio-pc-card-drive-hpc-301/)), but that came with its own ISA card that needs Win 9x and dedicated drivers. 
 - But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
-- The battery in the standard cards was: CR-2016.
+- The coin battery in the standard cards is a CR-2016.
 
 ## The Parallel Interface
 
