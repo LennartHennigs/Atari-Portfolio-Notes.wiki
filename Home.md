@@ -39,7 +39,7 @@ L. Hennigs, 03/22
 
 ## Power
 
-- The Portfolio uses 3 AAA batteries.
+- The Portfolio uses 3 AA batteries.
 - In addition, you have the power brick that provides power to the Portfolio.
 - When your portfolio's batteries die, you have about 3-5 minutes to attach it to power (or to switch batteries) to keep your data. 
 - Thus, you do need the power adapter.
