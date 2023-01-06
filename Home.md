@@ -27,35 +27,60 @@ L. Hennigs, 03/22
 ## The Core Setup 
 
 - To be able to use the Portfolio today, you need... 
-    - its parallel interface (that's an addon), 
     - a proprietary memory card (a BEE card), and ...
+    - its parallel interface (that's an addon), 
     - a power adapter.
-- The parallel interface is the only way to (initially) copy data on the portfolio. Without it, the Portfolio is basically a pretty brick, in the size of a videotape.
 - You need the memory card to store data more permanently, as the Portfolio will lose all data shortly after its batteries die.
+- The parallel interface is the only way to (initially) copy data on the portfolio. Without it, the Portfolio is basically a pretty brick, in the size of a videotape.
 - And the power adapter protects you from data loss (dying batteries) and adds convenience.
 
 
 # Hardware
 
-## Memory Cards
+## Power
 
-- You need one for backup and more permanent storage. 
-- The cards are called [BEE Cards](https://en.wikipedia.org/wiki/Bee_Card) or Credit-Card Memory (CCM). 
-- They are battery-buffered SRAM cards and come in sizes from 32k - 128k. 
-- Third-party cards went up to 4MB.
-- These are your "external" drives. As the RAM is shown as drive C.
-- There is no way to read a BEE card with modern computers.
-- There used to be a "PC Card Reader", but that came with its own ISA card that needs Win 9x and dedicated drivers. 
-- But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
-- The battery in the standard cards was: CR-2016.
+- The Portfolio uses 3 AAA batteries.
+- In addition, you have the power brick that provides power to the Portfolio.
+- When your portfolio's batteries die, you have about 3-5 minutes to attach it to power (or to switch batteries) to keep your data. 
+- Thus, you do need the power adapter.
+- The parallel and serial adapters also consume a "lot" of power, another reason to get a power adapter.
+- The Memory Cards (see below) are also non-permanent storage – they are battery-buffered  SRAM memory. 
+- The take-away is: So nothing is permanent on the Portfolio, to have a backup strategy.
 
 ## The Power Adapter
 
-- When your portfolio's batteries die, you have about 3-5 minutes to attach it to power (or to switch batteries) to keep your data on it. 
-- Thus, you need a power adapter.
-- The parallel and serial adapters also consume a lot of power, another reason to get a power adapter.
-- A non standard power adapter should proide 6V and 1A, with a 2.5mm barrel jack. The tip's polarity: positive, with GND outside.
+- A non-standard power adapter should provide 6V and 1A
+- It has a 2.5mm barrel jack. The tip's polarity: positive, with GND outside.
 - Reversing the polarity will fry your Portfolio.
+
+## RAM
+
+- The Portfolio comes with 128k RAM.
+- It is mapped as drive C.
+- 4k of the RAM is taken by the display, at least 8K is used as a ramdisk, ...
+- ...usually there is less than 100k available for programs.
+- As soon as the Portfolio loses power, all data on drive C will be lost.
+- Therefore a memory card (a drive A) is crucial for your inner peace.
+
+- There is a modification to extend the RAM to 512k (see below).
+- There is a memory expansion unit (HPC-104) that adds 256K and another memory card slot. But it's bulky and also kind of rare nowadays.
+
+## ROM
+- The Portfolio has 256 KB of ROM.
+- It contains the OS, the built-in applications and the DOS commands.
+
+## Memory Cards
+
+- You DO need one for backup and more permanent storage. 
+- The cards are called [BEE Cards](https://en.wikipedia.org/wiki/Bee_Card) or Credit-Card Memory (CCM). 
+- They are designed for MSX computers and are older (and incompatible) to PCMCIA cards.
+- They are battery-buffered SRAM cards and come in sizes from 32k - 128k. 
+- Third-party cards went up to 4MB.
+- These are your "external" drives, i.e. drive A.
+- There is no way to read a BEE card with modern computers.
+- There used to be a "PC Card Reader" (**PC Card Drive HPC-301**), but that came with its own ISA card that needs Win 9x and dedicated drivers. 
+- But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
+- The battery in the standard cards was: CR-2016.
 
 ## The Parallel Interface
 
@@ -130,7 +155,7 @@ Bios Version | Comment
 ## The DOS Operating System
 
 *WiP*
-- The Portfolio is a slimmed-down version of MS-DOS 2.11
+- The Portfolio is a slimmed-down version of MS-DOS 2.11 called DIP DOS
 - It is compatible but some files are missing:
     - `SORT.COM`
     - `DEBUG.COM`
@@ -145,6 +170,7 @@ Bios Version | Comment
 
 *WiP*
 - Put a memory card with a fresh battery in your Portfolio
+- Decide how large your drive C should be - type in `FDISK`to see the available (RAM) space and set it. Afterward, the Portfolio will reboot all data on your C drive will be lost. A common setting was 80k, which is set with: `FDISK 80`.
 - Create a `CONFIG.SYS` file on drive C
 - Create an `AUTOEXEC.BAT` file on drive A
 - Pledge to store all files on drive A, as your Portfolio batteries will eventually kill your data on drive C
@@ -160,7 +186,6 @@ Bios Version | Comment
 - Set `DATE` and `TIME`.
 - Remember to backup your data on drive A, too. The battery of your memory card will also run out!
     
-
 ## Transfering Data using a Raspberry Pi
 
 - As modern computers don't have a parallel port, data transfer has become the major obstacle for using the Portfolio.
