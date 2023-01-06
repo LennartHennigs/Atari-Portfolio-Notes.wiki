@@ -61,7 +61,6 @@ L. Hennigs, 03/22
 - ...usually there is less than 100k available for programs.
 - As soon as the Portfolio loses power, all data on drive C will be lost.
 - Therefore a memory card (a drive A) is crucial for your inner peace.
-
 - There is a modification to extend the RAM to 512k (see below).
 - There is a memory expansion unit (HPC-104) that adds 256K and another memory card slot. But it's bulky and also kind of rare nowadays.
 
