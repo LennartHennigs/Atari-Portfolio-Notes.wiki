@@ -83,14 +83,14 @@ L. Hennigs, 03/22
 
 ## The Parallel Interface
 
-- The addon parallel interface is needed to (initially) get data on your portfolio, as it has a built-in data transfer program for the parallel port.
+- The addon [parallel interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc101) is needed to (initially) get data on your portfolio, as it has a built-in data transfer program for the parallel port.
 - The Protocol is described on the [PofoWiki](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German). It is not really parallel, as it only uses two data lines.
 - There used to be a DOS program called `FT.COM` to transfer data but a more modern version is [Transfolio (Github)](https://github.com/skudi/transfolio) that runs on Windows, Linux and a Raspberry Pi.
 - As parallel (D-SUB 25) ports are kind of rare nowadays But they do allow you to send data.
 
 ## The Serial Interface 
 
-- The serial interface is also an addon interface.
+- The [serial interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc102) is also an addon interface.
 - If you want to use it for file transfer you need some terminal program on the Portfolio, as this is not preinstalled.
 - You also need to set up the data connection in the Portfolio's settings (Atari + S &rarr; RS-232 Port).
 
