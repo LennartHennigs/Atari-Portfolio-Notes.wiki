@@ -24,7 +24,14 @@ L. Hennigs, 03/22
 - The Portfolio runs on three AA batteries.
 - ...and its two minutes of movie fame took place in [Terminator 2](https://www.youtube.com/watch?v=yB82FNPoiPM).
 
-## The Core Setup 
+## Knowledge & Skills
+
+- Like, and be able to use the DOS command line.
+- Some knowledge about setting up DOS and maybe some batch (.BAT) programming skills.
+- Be able to research stuff online (most sites about the Portfolio are 20ish years old).
+- ...and if you want to mod an Atari Portfolio: soldering skills and fearlessness.
+
+## Needed Hardware / Code Setup
 
 - To be able to use the Portfolio today, you need... 
     - a proprietary memory card (a BEE card), and ...
@@ -138,6 +145,7 @@ Bios Version | Comment
     COUNTTRY=049
     ```
 - Adjust the country code to your liking.
+- If you get an `Memory full` error try adjusting the buffers to BUFFERS=8 and reboot
 
 ## The AUTOEXEC.BAT
 - The `AUTOEXEC.BAT` can be on drive C or on drive A (i.e. a memory card)
@@ -164,8 +172,18 @@ Bios Version | Comment
     - `APP` &rarr; shows the main menu (similar to Atari + Z)
 - There is no [INT 08H: Timer Interrupt](http://www.techhelpmanual.com/105-int_08h__timer_interrupt.html) on the Portfolio. 
 
+## Turning it on
+- Press any key
+
+## Turing it off
+- Type in `OFF` or press `FN`+ `O`
+
+## Reboot
+- Press `Strg` + `Alt` + `Delete`
 
 ## First Steps with the Portfolio
+
+
 
 *WiP*
 - Put a memory card with a fresh battery in your Portfolio
