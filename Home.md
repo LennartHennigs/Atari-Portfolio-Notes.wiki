@@ -145,7 +145,7 @@ Bios Version | Comment
     COUNTRY=049
     ```
 - Adjust the country code to your liking.
-- If you get an `Memory full` error try adjusting the buffers to BUFFERS=8 and reboot
+- If you get an "Memory full" error try adjusting the buffers to `BUFFERS=8` and reboot
 
 ## The AUTOEXEC.BAT
 - The `AUTOEXEC.BAT` can be on drive C or on drive A (i.e. a memory card)
