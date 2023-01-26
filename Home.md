@@ -131,7 +131,7 @@ Bios Version | Comment
 
 ## Known Bugs and Updates
 - There is a `UPDATE.COM` program that fixes certain bugs on older firmware versions.
-- There can be three different update programs found on the internet. One for 1.04, one for 1.07, and for 1.130.
+- There can be three different update programs found on the internet. One for 1.04, one for 1.072, and for 1.130.
 - `PORTDIV.COM` is a program that prevents the Portfolio from crashing after a "Divide by Zero" error.
 - Call both programs in your `AUTOEXEC.BAT`.
 
