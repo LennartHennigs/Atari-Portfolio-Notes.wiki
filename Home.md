@@ -175,7 +175,7 @@ Bios Version | Comment
 ## Turning it on
 - Press any key
 
-## Turing it off
+## Turning it off
 - Type in `OFF` or press `FN`+ `O`
 
 ## Reboot
