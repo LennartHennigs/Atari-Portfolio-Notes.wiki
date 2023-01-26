@@ -188,7 +188,7 @@ Bios Version | Comment
 *WiP*
 - Put a memory card with a fresh battery in your Portfolio
 - Decide how large your drive C should be - type in `FDISK`to see the available (RAM) space and set it. Afterward, the Portfolio will reboot all data on your C drive will be lost. A common setting was 80k, which is set with: `FDISK 80`.
-- Create a `CONFIG.SYS` file on drive C
+- Create a `CONFIG.SYS` file on drive A (so you only need to do it once) and copy it to drive C
 - Create an `AUTOEXEC.BAT` file on drive A
 - Pledge to store all files on drive A, as your Portfolio batteries will eventually kill your data on drive C
 - Get some essential software...
