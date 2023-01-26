@@ -142,7 +142,7 @@ Bios Version | Comment
     ```
     FILES=20
     BUFFERS=32
-    COUNTTRY=049
+    COUNTRY=049
     ```
 - Adjust the country code to your liking.
 - If you get an `Memory full` error try adjusting the buffers to BUFFERS=8 and reboot
