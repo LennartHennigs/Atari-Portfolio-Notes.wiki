@@ -183,34 +183,32 @@ Bios Version | Comment
 
 
 # Power Basic Card
-* [Power Basic Card Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
-
-* Power Basic allows you to compile source files into `.COM` files. 
-* But unfortunately, the compiled file are not stand-alone.
-* You need to provide the PBRUN file either on the card (as `PBRUN.RUN`) or as `PBRUN.COM`
+- [Power Basic Card Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
+- Power Basic allows you to compile source files into `.COM` files. 
+- But unfortunately, the compiled file are not stand-alone.
+- You need to provide the PBRUN file either on the card (as `PBRUN.RUN`) or as `PBRUN.COM`
 
 ## Contents on the SD Card
-* On the official Power Basic card, there are two .run files.
-  * `PB.RUN` (Compiler)
-  * `PBRUN.RUN` (Run Time Library)
-* `.RUN` files can only be executed from a card.
-* The two `.RUN` files can be copied to other cards. There is no copy protection.
+- On the official Power Basic card, there are two .run files.
+  - `PB.RUN` (Compiler)
+  - `PBRUN.RUN` (Run Time Library)
+- `.RUN` files can only be executed from a card.
+- The two `.RUN` files can be copied to other cards. There is no copy protection.
 
 > A .RUN file is an exact sequential byte-for-byte image of an executable program. Since a Portfolio memory card is treated just like any other portion of the machine's main memory, rather than like a separate disk device, a program image which is stored on a card does not need to be loaded into a separate area of memory before it can begin running. It is always present in main memory while the card is plugged into the Portfolio, in a form which is ready to execute; it can simply "run in place."
 >
 > (taken from the Manual)
 
 ## Details
-* Source files can be located on drive A or C.
-* To compile a .BAS file you do something like this: “run pb c:test.bas”. 
-* The compile command does not work from C (as mentioned above).
-* The resulting `TEST.COM` file can be then only executed when `PBRUN.RUN` is on the card. Otherwise, there will be an error.
-
-* You can rename both `.RUN` files to `.COM`.
-* ...and then copy them to C and execute them from there.
-* But `PBRUN.COM` must always be executed once before a compiled Basic file, as it loads data into memory that Power Basic compiled files need.
-* This results in less available memory and you also have to pass on the two files.
-* Compiled `.COM` files can also be renamed to `.RUN` and copied to cards with `PBRUN.RUN`.
+- Source files can be located on drive A or C.
+- To compile a .BAS file you do something like this: “run pb c:test.bas”. 
+- The compile command does not work from C (as mentioned above).
+- The resulting `TEST.COM` file can be then only executed when `PBRUN.RUN` is on the card. Otherwise, there will be an error.
+- You can rename both `.RUN` files to `.COM`.
+- ...and then copy them to C and execute them from there.
+- But `PBRUN.COM` must always be executed once before a compiled Basic file, as it loads data into memory that Power Basic compiled files need.
+- This results in less available memory and you also have to pass on the two files.
+- Compiled `.COM` files can also be renamed to `.RUN` and copied to cards with `PBRUN.RUN`.
 * But there are major warnings about changing content on a card with `.RUN` files. Defragmentation is said to be fatal.
 
 ## First Steps with the Portfolio
