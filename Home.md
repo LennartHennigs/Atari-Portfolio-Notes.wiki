@@ -182,7 +182,7 @@ Bios Version | Comment
 - Press `Strg` + `Alt` + `Delete`
 
 
-## Power Basic Card
+# Power Basic Card
 
 - [Power Basic Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
 
@@ -200,7 +200,7 @@ On the official Power Basic card, there are two .run files.
 * But unfortunately, the compiled file are not stand-alone.
 * You need to provide the PBRUN file either on the card (as `PBRUN.RUN`) or as `PBRUN.COM`
 
-### Details
+## Details
 * Source files can be located on drive A or C.
 * To compile a .BAS file you do something like this: “run pb c:test.bas”. 
 * The compile command does not work from C (as mentioned above).
