@@ -186,9 +186,9 @@ Bios Version | Comment
 
 - [Power Basic Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
 
-On the official Power Basic card, there are two .run files.
-    * `PB.RUN` (Compiler)
-    * `PBRUN.RUN` (Run Time Library)
+* On the official Power Basic card, there are two .run files.
+  * `PB.RUN` (Compiler)
+  * `PBRUN.RUN` (Run Time Library)
 * `.RUN` files can only be executed from a card.
 * The two `.RUN` files can be copied to other cards. There is no copy protection.
 
