@@ -211,7 +211,7 @@ Bios Version | Comment
 - Compiled `.COM` files can also be renamed to `.RUN` and copied to cards with `PBRUN.RUN`.
 * But there are major warnings about changing content on a card with `.RUN` files. Defragmentation is said to be fatal.
 
-## First Steps with the Portfolio
+# First Steps with the Portfolio
 
 *WiP*
 - Put a memory card with a fresh battery in your Portfolio
