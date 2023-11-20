@@ -182,7 +182,7 @@ Bios Version | Comment
 - Press `Strg` + `Alt` + `Delete`
 
 
-# Power Basic Card
+# Power Basic Card Manual
 
 - [Power Basic Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
 
