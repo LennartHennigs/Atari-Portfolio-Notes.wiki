@@ -182,10 +182,14 @@ Bios Version | Comment
 - Press `Strg` + `Alt` + `Delete`
 
 
-# Power Basic Card Manual
+# Power Basic Card
+* [Power Basic Card Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
 
-- [Power Basic Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991/page/n15/mode/2up)
+* Power Basic allows you to compile source files into `.COM` files. 
+* But unfortunately, the compiled file are not stand-alone.
+* You need to provide the PBRUN file either on the card (as `PBRUN.RUN`) or as `PBRUN.COM`
 
+## Contents on the SD Card
 * On the official Power Basic card, there are two .run files.
   * `PB.RUN` (Compiler)
   * `PBRUN.RUN` (Run Time Library)
@@ -195,10 +199,6 @@ Bios Version | Comment
 > A .RUN file is an exact sequential byte-for-byte image of an executable program. Since a Portfolio memory card is treated just like any other portion of the machine's main memory, rather than like a separate disk device, a program image which is stored on a card does not need to be loaded into a separate area of memory before it can begin running. It is always present in main memory while the card is plugged into the Portfolio, in a form which is ready to execute; it can simply "run in place."
 >
 > (taken from the Manual)
-
-* Power Basic allows you to compile source files into `.COM` files. 
-* But unfortunately, the compiled file are not stand-alone.
-* You need to provide the PBRUN file either on the card (as `PBRUN.RUN`) or as `PBRUN.COM`
 
 ## Details
 * Source files can be located on drive A or C.
