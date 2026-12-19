@@ -306,6 +306,7 @@ Work in progress.
 ### Transferring Data using a Raspberry Pi
 
 - As modern computers don't have a parallel port, data transfer has become the major obstacle for using the Portfolio.
+- This section follows [How to Connect an Atari Portfolio](https://lennarthennigs.de/how-to-connect-an-atari-portfolio/) on my blog.
 - The simplest way is to use a Raspberry Pi (e.g. a [Zero WH](https://www.amazon.com/Raspberry-Pi-Raspberry-PI-ZeroW-Zero-W/dp/B07C7FHJDX/)), a [DB25 **Male** Breakout Adapter](https://amzn.eu/d/8amgcYw), and a few [male-female breadboard wires](https://www.amazon.com/Elegoo-EL-CP-004-Multicolored-Breadboard-arduino/dp/B01EV70C78/).
 - First, install Raspbian Pi Buster Lite (yes Buster, not the current one). `wiringpi=2.50` is the newest `wiringpi` package in the Raspberry Pi archive; newer releases of Pi OS do not have it. WiringPi lives on as [WiringPi/WiringPi](https://github.com/WiringPi/WiringPi) (3.x), not tested with `rpfolio`.
 - Next, download and compile [Transfolio](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German) using the following steps:
@@ -338,6 +339,7 @@ Work in progress.
 
 - Turn on the Portfolio, enter the *System / Data Transfer / Server* mode, and type in `rpfolio` on the Pi to get the help text
 - Copy data!
+- For a web interface instead of the command line, use [PiPortfolioDaemon](https://github.com/LennartHennigs/PiPortfolioDaemon) (work in progress, MIT). It is a Node.js server on the Pi (port 3000) to list, upload and download files, and it sends files dropped into a Samba folder to the Portfolio. It needs `rpfolio` from above.
 
 ## Links
 
@@ -390,7 +392,7 @@ Work in progress.
 
 - [Transfolio](https://github.com/skudi/transfolio): Klaus Peichl's original PC-side tool.
 - [Transfolio fork](https://github.com/LennartHennigs/transfolio): struct-based packets and file timestamps (see the timestamp bug above).
-- [PiPortfolioDaemon](https://github.com/LennartHennigs/PiPortfolioDaemon): Raspberry Pi implementation with a web UI.
+- [PiPortfolioDaemon](https://github.com/LennartHennigs/PiPortfolioDaemon): Raspberry Pi web interface for transfers (see above).
 - [PofoDuino_Lite](https://github.com/peterstark-code/PofoDuino_Lite): Arduino Micro adaptation.
 - [PofoSmartCable](https://github.com/petrkr/PofoSmartCable): ESP32 Arduino library for the same protocol.
 - [POFOSCAB / PFTD](https://github.com/petrkr/POFOSCAB): a Portfolio-side TSR (`PFTD.COM`) that adds commands to the ROM server (extended list, mkdir, delete, rename, copy, clock). Tested on MAME only.
