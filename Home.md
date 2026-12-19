@@ -100,6 +100,7 @@ L. Hennigs, 09/22
 - The addon [parallel interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc101) is needed to (initially) get data on your portfolio, as it has a built-in data transfer program for the parallel port.
 - The Protocol is described on the [PofoWiki](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German). It is not really parallel: it is a 4-wire bit-serial link (a clock and a data line per direction, 2 bits per clock edge).
 - There used to be a DOS program called `FT.COM` to transfer data but a more modern version is [Transfolio (Github)](https://github.com/skudi/transfolio) that runs on Windows, Linux and a Raspberry Pi.
+- Known bug (found by reading the source, not yet confirmed on a real Portfolio): when sending a file to the Portfolio, Transfolio's year is relative to 2000, while the Portfolio counts from 1980, so copied files get a date 20 years too early. Seconds are also not halved, as DOS stores them. Check with `DIR` after a copy.
 - As parallel (D-SUB 25) ports are kind of rare nowadays, but they do allow you to send data.
 - Quirks of the Portfolio's built-in transfer server (seen in an emulator and in recordings by [FutureJames](https://github.com/FutureJames/Atari-Portfolio_Server), not checked on every BIOS version):
   - A 28,672-byte upload hangs it.
