@@ -56,7 +56,9 @@ L. Hennigs, 09/22
 
 - The power adapter should provide 6V and 1A
 - It has a 2.5mm barrel jack. The tip's polarity is positive, with GND outside.
-- Reversing the polarity will fry your Portfolio.
+- Reversing the polarity will fry your Portfolio: there is no protection diode.
+- Repair, if it happens: a wrongly wired adapter often destroys the small component marked "OK 9X/9Y" (transistor 2SC3736) on the power connector board. It can be replaced with a BC337. The DOIT archive page lists the pad connections, see [Online Sources](#online-sources). Not tested by me.
+- A generic 6 V adapter with the tip set to positive (e.g. the HE+ Universal) is reported to work.
 
 ### ROM
 
@@ -94,9 +96,27 @@ L. Hennigs, 09/22
 - There is no way to read a BEE card with modern computers, except with the Greek-made [apfRam](https://apfram.com/) products below. (Emulators are the exception: MAME and Portfoliator load 128 KB FAT12 card images, see Emulators below.)
 - Drive `B:` is covered under [Drives](#drives).
 - But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
-- The battery in the standard cards is a CR2016 coin cell (3 V lithium, 20 mm × 1.6 mm). Replace it every 6 months or so; the card loses its data without it, so back up first. (Write the last changed battery date on the card.)
+- The battery in the standard cards is a CR2016 coin cell (3 V lithium, 20 mm × 1.6 mm). Replace it every 6 months or so; the card loses its data without it, so back up first. Atari's own tip (A.P.B. newsletter) is to mark a date 8–10 months ahead on the card label when you fit the battery.
+  - You can change it without losing the data: put the card in a Portfolio that runs on the AC adapter, press a key to turn the screen on, and swap the battery before the screen shuts off again (pressing a key now and then keeps it on longer). To be safe, copy the files to `C:` first. (Write the last changed battery date on the card.)
 - There used to be a "Card Reader" ([PC Card, Drive HPC-301](https://retrostuff.org/2022/10/09/atari-portfolio-pc-card-drive-hpc-301/)), but that came with its own ISA card that needs Win 9x and dedicated drivers.
 - [apfRam](https://apfram.com/) (Greece, also sold on eBay) makes new USB hardware that you can read and write from a Windows PC with their free apfRam Utility (Windows only).
+
+### Hardware Map (I/O ports)
+
+The Portfolio's hardware sits at I/O ports `8000h` to `807Fh` (source: DIP Technical Reference, as reprinted in the [DOIT archive](https://mikrosk.github.io/doitarchive/doit_st/0701.htm), not checked by me):
+
+Ports | Hardware
+--- | ---
+`8000h`–`800Fh` | Keyboard
+`8010h`–`801Fh` | LCD controller (Hitachi HD61830 or compatible)
+`8020h` | Tone generator (speaker)
+`8040h`–`805Fh` | Timers
+`8060h` | LCD contrast
+`8070h` | Bus extender (expansion bus)
+
+- Check the LCD controller's busy flag before every access. A read needs a dummy read first.
+- The update programs also use ports `8050h` and `8051h` (see the patch table); what they do is not documented in the sources I found.
+- The same page also lists the specs: 197 × 26 × 98 mm, about 495 g with batteries, operating temperature 0–35 °C, storage −20 to 50 °C. Power: 170 µA off, 50 mA standby, 130 mA running.
 
 ### Display
 
@@ -123,7 +143,13 @@ L. Hennigs, 09/22
 
 - The [serial interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc102) is also an addon hardware interface.
 - If you want to use it for file transfer you need some terminal program on the Portfolio, as this is not preinstalled.
-- You also need to set up the data connection in the Portfolio's settings (Atari + S &rarr; RS-232 Port).
+- You also need to set up the data connection in the Portfolio's settings (Atari + S &rarr; RS-232 Port), and initialise the port there. Use the same baud rate on both computers.
+- **Cable:** the interface has a 9-pin D-sub connector with the standard PC (AT) serial pinout, so ordinary modems and IBM AT serial cables fit. The cable needs a female DB9 on the Portfolio side. The manual's connection diagrams are wrong.
+  - Pins: 1 CD, 2 RD, 3 TD, 4 DTR, 5 GND, 6 DSR, 7 RTS, 8 CTS, 9 RI.
+  - To a PC: a normal AT null-modem cable (with a DB25–DB9 adapter if the PC has a 25-pin port).
+  - Atari offered a null-modem cable for the ST and other machines (HPC-409, female DB9 to female DB25) and a Mac cable (HPC-407).
+  - To an Atari 8-bit: a null-modem cable with a different pinout, since the 8-bit interface (850, P:R: Connection or MIO) is not standard. Test with a terminal at 300 baud, 8 data bits, no parity, 1 stop bit, then type `COPY CON AUX` on the Portfolio.
+- Sources: PORT.FAQ (1992) and an Atari 8-bit newsletter article, not tested by me.
 
 ### Portfolio & BIOS Versions
 
@@ -179,11 +205,13 @@ Older BIOS versions crash on a division by zero. Three small programs deal with 
 - A program that divides by zero (or whose result does not fit) makes the CPU raise a divide error. On the older BIOS versions nothing handles it properly, so the Portfolio can hang and lose data.
 - `PORTDIV` hooks that error: it stays in memory, shows "Divide Fault!" and lets the Portfolio carry on.
 - Run it once per boot. If you run it again, it says "Handler already installed!".
+- If you still get a "Divide by zero" or "System error": warm boot, copy the files from `C:` to a memory card, then do a cold boot (see [Reboot](#reboot)) to clear the problem internally (Atari tip).
 - From the file's text and a look at its code, not tested on a real Portfolio.
 
 #### UPDATE.COM (UPDT107.COM and UPDT104.COM)
 
 - Atari's own note (`UPDT107.TXT`, German) says that `UPDATE.COM` prevents the "division by zero" message and the data loss it can cause.
+- Other sources describe `UPDATE` (as the self-extracting `UPDATE.EXE`) as a BIOS fix that installs only on BIOS versions below 1.130. It fixes the editor crash when the last character is a space, errors with recurring daily Diary appointments, and minor bugs ([DOIT archive](https://mikrosk.github.io/doitarchive/doit_st/0701.htm)). Run it again after every cold or warm boot, it is not permanent.
 - It ships in two builds, `UPDT104.COM` and `UPDT107.COM`. `UPDT107` has all patches of `UPDT104` plus two more (INT 13h and INT 24h).
 - It patches BIOS interrupt vectors. Each patch installs only on BIOS versions below its own limit (1.040 to 1.090), so the program does nothing on newer BIOS.
 - The division fix is probably the one that wraps INT 4Ah (BIOS below 1.080) with a temporary divide-error handler.
@@ -201,7 +229,7 @@ INT 15h (system services) | Hardware workaround on port `8050h` (clears bit 4) w
 INT 15h (system services) | Pulse on bit 4 of port `8050h`, only when SS is `0040`. | 1.040 | ✓ | ✓
 INT 17h (printer) | Waits up to 65,536 polls for the printer to be ready before printing a character, to avoid lost characters. | 1.060 | ✓ | ✓
 INT 21h, function 26h (create PSP) | Recalculates the "bytes available in segment" fields of the new program header (max. 64 KB). | 1.080 | ✓ | ✓
-INT 21h, function 3Fh (read) | For one device type, trims a stray space before the CR in the data read. | 1.080 | ✓ | ✓
+INT 21h, function 3Fh (read) | For one device type, trims a stray space before the CR in the data read. This matches a known bug: loading a text file that ends in space + return into the editor locks up the Portfolio, and `UPDATE` fixes it (PORT.FAQ). | 1.080 | ✓ | ✓
 INT 24h (critical error) | Calls INT 61h function 2401h before and after the original handler. Purpose unknown. | 1.090 | – | ✓
 INT 2Ah (DOS hook) | If a stack parameter is 3Fh, writes FFh to a flag byte at `03BF`. Purpose unclear. | 1.060 | ✓ | ✓
 INT 4Ah (user alarm) | Installs a temporary divide-error handler around the original routine. Probably the division-by-zero fix Atari mentions. | 1.080 | ✓ | ✓
@@ -278,7 +306,7 @@ not found | 255
 
 ### The DOS Operating System
 
-Work in progress.
+*Work in progress.*
 
 - The Portfolio is a slimmed-down version of MS-DOS 2.11 called DIP DOS
 - It is compatible but some files are missing:
@@ -296,6 +324,47 @@ Work in progress.
   - The Portfolio's tick is therefore much slower and works differently. PC programs that rely on the PC timer (delay loops, timing, animation speed, or hooking INT 08H) can run at the wrong speed or break. See the INT 08H note above.
   - `INT 21H` (`2BH`/`2DH`) and `INT 1AH` set the same clock. It is lost with the RAM, so set `DATE` and `TIME` again after every power loss (checked on the real ROM in an emulator, not on a real Portfolio).
 
+### File types
+
+- `.COM` and `.EXE`: normal DOS programs, loaded into RAM.
+- `.RUN`: a program image that runs directly from a memory card, leaving all RAM free (for example `PBRUN.RUN`, the PowerBASIC run-time library, and `PB.RUN`, the PowerBASIC compiler). It must be stored in consecutive sectors, see [Power Basic Card](#power-basic-card). Start it with `RUN file.RUN`.
+- `.HOO`: a program that runs from inside the built-in editor. Press `F6` in the editor to list the `.HOO` files.
+- `.PGC`: "Portfolio Graphics Compressed", a graphics and animation format (made by Don Messerli, Software Vineyard). `PGSHOW` displays it, and PBASIC can show it too.
+- `.PGX`: a graphics animation file, shown with `PGFLIX`.
+- `.PGT` and `.PGF`: text and graphics screen captures made by `PGCAP` (a small TSR, Alt+S).
+- `.ZIP` and `.ARC`: compressed archives, not usable on the Portfolio itself.
+- Source: PORT.FAQ (1992). Not tested.
+
+### DIP DOS commands
+
+From Atari's A.P.B. command summary (1990/91). `HELP` lists the commands but no syntax.
+
+Command | What it does
+--- | ---
+`APP [/A /C /D /E /S /W]` | Opens one built-in application: Address book, Calculator, Diary, Editor, Setup, Worksheet.
+`BREAK [ON/OFF]` | Without argument: shows the state. `ON`: Fn+B stops at once. `OFF`: stops at the next screen or keyboard activity.
+`CD [dir]` | Change directory (`CD \` root, `CD ..` up).
+`CHKDSK [disk] [/P]` | Memory usage of a disk, a page at a time with `/P`.
+`CLS` | Clears the screen.
+`COPY`, `DEL`, `REN` | As in DOS; wildcards `*` and `?` work. Both names of `REN` need the same path.
+`DATE`, `TIME` | Show and set date and time.
+`DIR [path] [/P] [/W]` | Directory with size, date and time. `/P` a page at a time, `/W` names only.
+`FDISK [n]` | Sets the size of the RAM drive `C:` to n KB, minimum 8 KB. It does a cold start, so all files in RAM are deleted.
+`FORMAT [disk] [/V]` | Formats a card, all data is lost. `/V` asks for a volume name.
+`MD`, `RD` | Make and remove a directory (it must be empty).
+`OFF` | Puts the Portfolio on standby.
+`PATH [path1];[path2]` | Search path for commands; `PATH ;` resets it.
+`PROMPT [text]` | Sets the prompt: `$p` path, `$d` date, `$t` time, `$v` DOS version, `$n` drive, `$g` >, `$l` <, `$b` \|, `$_` CR-LF, `$s` space, `$h` backspace.
+`RUN [path]file` | Starts a program on a card. Only for certain Portfolio card programs (`.RUN`).
+`SET [a]=[b]` | Sets an environment variable; `SET` alone lists them, `SET NAME=` removes one.
+`TYPE [path]file [/P]` | Shows a text file.
+`VERIFY [ON/OFF]` | File write verification.
+`VER` | DOS version.
+`VOL [disk]` | Shows the volume label.
+
+- Redirection with `<` and `>` works with the devices `PRN` or `LPT1` (parallel port), `AUX` or `COM1` (serial port), `CON` (console) and `NUL`, or with a file name.
+- This list is from the newsletter and is not checked on a real Portfolio.
+
 ### Turning it on
 
 - Press any key
@@ -306,7 +375,35 @@ Work in progress.
 
 ### Reboot
 
-- Press `Ctrl` + `Alt` + `Delete`
+There are three ways to reboot, from mild to hard (source: Atari's A.P.B. newsletter and Atari support, 1991):
+
+1. **Warm boot:** press `Ctrl` + `Alt` + `Delete`.
+2. **Reset button:** press the switch in the small hole on the underside, above the Atari label, with a paperclip.
+3. **Cold boot:** it takes the Portfolio back to its state when new. Everything on drive `C:` is lost and it asks for the language again.
+   - Remove the AC adapter and the batteries (and the memory card if you want to check the result).
+   - In the battery compartment there are three notches. In the rightmost one (label side up) is a metal plate. Press it in gently with a paperclip, not a ballpoint pen, and hold it for about 10 seconds.
+   - Put the batteries back. If the copyright screen and then the language request do not appear, the cold boot did not work. Try again.
+   - Run `UPDATE.COM` right after every cold or warm boot (see [Known Bugs and Updates](#known-bugs-and-updates)). An `AUTOEXEC.BAT` does that for you.
+   - A Portfolio that has sat unused for a long time can need a cold boot "to bring it back up to speed".
+
+### Tips and Troubleshooting
+
+From Atari's A.P.B. newsletter (1991). Nothing here is tested by me.
+
+- Insert cards and attach peripherals only while the screen is off. That avoids static and makes sure the Portfolio notices them. If you insert a card with the screen on and get a "Device write error", do a warm boot or save to `C:` first.
+- "Device write error" when saving to `A:`: check the write-protect switch of the card, whether the card is full, and whether the root directory has too many files (use subdirectories).
+- With a memory card, set `C:` to 8 KB (16 KB if you use the Diary alarms) with `FDISK` and keep your files on `A:`.
+- If an application fails to reload its last file, delete `PERMDATA.DAT` in the `SYSTEM` directory on `C:`, lower the `BUFFERS` in `CONFIG.SYS`, or start the application outside the File Manager, which needs RAM too. `DIARY.DRY` must stay in `SYSTEM` for alarms to sound.
+- When leaving an application, answer "NO" to "Save?" and use the F1 menu "Save As" instead. "YES" overwrites the file on the card, even if the copy in memory is damaged.
+- "Off" is not completely off: the Portfolio still watches alarms, date and time. In the Setup menu, keep all display modes on normal, or a periodic "blip" on the screen while "off" drains the batteries faster.
+- Serial transfers: initialise the RS-232 port in the Setup menu and set the same baud rate on both computers.
+- Unreliable batteries: gently tilt the Portfolio, or bend the positive metal contact in the battery compartment outwards for a tighter fit. Clean oxidised contacts with alcohol or a pencil eraser. Replace low batteries at once, even on the AC adapter. The "Battery low" message only shows under certain conditions, so do not depend on it.
+- Use `DIR` to see the free space; `CHKDSK` gives confusing numbers.
+- File prompt: when a built-in application asks for a file name to load, type `*` and Return to list that application's files (PORT.FAQ).
+- Easter egg: in the editor press `Fn`+`F2` for the help menu, `K` for Keyboard Help, then `Alt`+`[` to see who developed the machine (PORT.FAQ).
+- Screen flashes while the Portfolio is "off": it wakes up about every two minutes to check the Diary alarms.
+- PC programs: in Setup, Display, set External mode to TRACKED, Refresh to BOTH and Speed to FAST. Programs that count timer ticks at start-up can otherwise seem to hang. FAST uses more battery.
+- Serial or parallel interface in use: use the AC adapter, the ports draw about as much power as the Portfolio itself.
 
 ### Emulators
 
@@ -320,6 +417,16 @@ Work in progress.
 - [DeSmet C](http://www.desmet-c.com/): a C compiler for 8088 DOS (free, GPL). Several versions can be downloaded there:
   - [DeSmet C 3.1N](http://www.desmet-c.com/ver_31n.shtml): the version libPofo was compiled with.
   - [DeSmet C 2.51](http://www.desmet-c.com/ver_251.shtml): libPofo should compile with it too.
+- Tools from PORT.FAQ (1992), not tested:
+  - **A86** version 3.12 was tested on the Portfolio; some earlier versions crash it.
+  - **LZEXE** and **PKLITE** compress programs to about two thirds of their size, which matters on a small drive.
+  - **PBASIC** (freeware BASIC interpreter, runs on the Portfolio and the PC, no random-access files). `ALTR.COM` saves the editor file, exits the editor and starts PBASIC. `PBE20.ZIP` is a PC editor with Portfolio emulation. Atari's compiled alternative is **PowerBASIC** (see below).
+  - **Turbo Pascal 3.01A** waits for timer ticks at start-up and seems to hang for a long time; `PURBO.TXT` describes a `DEBUG` patch. Turbo Pascal 5.5 and 6 run if you avoid the CRT unit (a replacement, "The Portfolio Unit", exists).
+  - **Turbo C** works if `DIRECTVIDEO` is set to 0. **QuickBASIC** works with Refresh set to BOTH but makes large programs.
+  - **FORTH-83** from Essex Marketing Services (8 KB kernel), also for PC and HP 95LX.
+  - **ACOM** and **XTERM** are serial terminal programs with XMODEM. Normal PC communication programs do not work because the serial port is different.
+  - **FT** is Atari's PC-side file transfer program and **FTMENU** a menu front end for it.
+  - **PGCAP** (screen capture), **PGFLIX** (animations) and **PREAD** (turns a text file into a self-reading, compressible program).
 - [Typecast-Pofo](https://github.com/Miasmark/Typecast-Pofo): a markdown editor for the Portfolio, written in 8088 assembly.
 - [libPofo](https://github.com/Stefanie80/libPofo): C wrappers for the BIOS calls (`INT 10H`, `11H`, `16H`, `1AH`, `21H`, `60H`, `61H`).
 - [BIOSVER.COM](https://github.com/LennartHennigs/Atari-Portfolio-Notes/tree/main/TOOLS): the BIOS version as ERRORLEVEL (see above).
@@ -355,6 +462,7 @@ Work in progress.
 - This results in less available memory and you also have to pass on the two files.
 - Compiled `.COM` files can also be renamed to `.RUN` and copied to cards with `PBRUN.RUN`.
 - But there are major warnings about changing content on a card with `.RUN` files. Defragmentation is said to be fatal.
+- A `.RUN` file must be stored in consecutive sectors, so a plain `COPY` onto a used card can break it. To copy one safely, format the target card first and copy the `.RUN` file before anything else (PORT.FAQ).
 
 ## First Steps with the Portfolio
 
@@ -489,6 +597,7 @@ Work in progress.
 ### Online Sources
 
 - [Atari Portfolio Subreddit](https://www.reddit.com/r/AtariPortfolio/)
+- [DOIT archive, Atari Portfolio page (7.1)](https://mikrosk.github.io/doitarchive/doit_st/0701.htm): specs, hardware map, power adapter repair, Atari tips (German/English).
 - [Portfolio Frequently Asked Questions, PORT.FAQ](http://www.blinkenlights.com/classiccmp/portfolio.txt)
 - [Das PofoWiki](http://www.pofowiki.de/doku.php?id=start) (German)
 - [Atari Forum](https://forum.atari-home.de/index.php?board=39.0) (German)
