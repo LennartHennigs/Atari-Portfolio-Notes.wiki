@@ -209,6 +209,18 @@ INT 61h (BIOS services) | Saves the same byte at `0000:8030` for function 2Dh; a
 
 Interrupt names are the standard PC ones, see [Ralf Brown's interrupt list](https://www.ctyme.com/rbrown.htm). Patches "below 1.052" or "below 1.040" apply to no known release. Port and address meanings are guesses.
 
+### Problems running .EXE files
+
+- Symptom: "Exec error" ("EXEC-FEHLER" on German units) when you start an `.EXE`, while `.COM` files run. The manual (Appendix D, [German version](https://pofowiki.de/doku.php?id=hardware%3Adoku%3Ahandbuchpofo%3Aanhangd)) says the file is damaged or there is not enough free RAM.
+- Causes and fixes:
+  - **Old BIOS (1.052):** the [PofoWiki FAQ](http://www.pofowiki.de/doku.php?id=hilfe%3Afaq) says `.EXE` files with a certain header cannot be started. `PORTDIV.COM` and `UPDATE.COM` bring it "somewhat under control" (see above). From 1.072 on there are no such `.EXE` errors. If you only use the built-in applications and `.COM` files, 1.052 is fine.
+  - **Not enough free RAM:** check with `CHKDSK`. On a 128 KB Portfolio, very large `.EXE` files do not fit. Make drive `C:` smaller with `FDISK` (see [Drives](#drives); this erases `C:`, so copy your files to the card first). One user with a shrunk `C:` and two cards still had the error, so this does not always help ([AtariAge thread](https://forums.atariage.com/topic/378828-problem-with-exe-files/)).
+  - **Fragmented RAM drive:** a 1995 *Atari Inside* tip: copy everything from `C:` to a card, run `FDISK` again, copy it back ([article](https://www.stcarchiv.de/ai1995/04/tips-portfolio), German).
+  - **Damaged file:** copy it again.
+  - **Programs that use PC hardware directly** do not run at all, because the Portfolio's I/O ports and interrupts differ (Technical Reference Guide, [section 3](https://pofowiki.de/doku.php?id=hardware%3Adoku%3Atechrefguide%3Aabschnitt3)).
+  - **Last resort:** convert a small `.EXE` to `.COM` by hand (cut the code out with `DEBUG` on a PC). PofoWiki describes this in its [assembler course](https://pofowiki.de/doku.php?id=software%3Adiy%3Aassembler%3Akkurs) (German).
+- Sources: PofoWiki, AtariAge and *Atari Inside*, from search results and summaries. I could not open the PofoWiki and AtariAge pages directly, and none of this is tested on a real Portfolio.
+
 ### The CONFIG.SYS
 
 - You need a `CONFIG.SYS` on drive C.  
@@ -305,6 +317,9 @@ Work in progress.
 ### Programming Tools
 
 - A86 (Eric Isaacson's assembler) assembles `.A86` files to `.COM`. It is said to run on the Portfolio itself; we use it under DOSBox-X.
+- [DeSmet C](http://www.desmet-c.com/): a C compiler for 8088 DOS (free, GPL). Several versions can be downloaded there:
+  - [DeSmet C 3.1N](http://www.desmet-c.com/ver_31n.shtml): the version libPofo was compiled with.
+  - [DeSmet C 2.51](http://www.desmet-c.com/ver_251.shtml): libPofo should compile with it too.
 - [Typecast-Pofo](https://github.com/Miasmark/Typecast-Pofo): a markdown editor for the Portfolio, written in 8088 assembly.
 - [libPofo](https://github.com/Stefanie80/libPofo): C wrappers for the BIOS calls (`INT 10H`, `11H`, `16H`, `1AH`, `21H`, `60H`, `61H`).
 - [BIOSVER.COM](https://github.com/LennartHennigs/Atari-Portfolio-Notes/tree/main/TOOLS): the BIOS version as ERRORLEVEL (see above).
@@ -455,6 +470,7 @@ Work in progress.
 - [PofoDuino_Lite](https://github.com/peterstark-code/PofoDuino_Lite): Arduino Micro adaptation.
 - [PofoSmartCable](https://github.com/petrkr/PofoSmartCable): ESP32 Arduino library for the same protocol.
 - [POFOSCAB / PFTD](https://github.com/petrkr/POFOSCAB): a Portfolio-side TSR (`PFTD.COM`) that adds commands to the ROM server (extended list, mkdir, delete, rename, copy, clock). Tested on MAME only.
+- [POFOUDSK](https://github.com/petrkr/POFOUDSK): USB flash disk support. A DOS driver (`POFOUDSK.SYS`) plus a status tool for a custom expansion-bus card (PID `75h`, a peripheral ID the BIOS uses to find the card) with a CH375 USB host chip. Where to get such a card is not documented. FAT12 only, up to 4 partitions as drive letters, MIT licence. Tested on real hardware with BIOS 1.072 only.
 - [Atari-Portfolio_Server](https://github.com/FutureJames/Atari-Portfolio_Server): `SERVER.COM`, a replacement for the ROM server, plus recorded ROM behaviour.
 - [atari-portfolio-ai](https://github.com/daxx2k/atari-portfolio-ai): bitmap output over the serial port (no licence).
 
