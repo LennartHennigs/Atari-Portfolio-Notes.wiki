@@ -353,6 +353,7 @@ Work in progress.
 - [Power Basic Card Manual](https://archive.org/details/atariportfoliopowerbasiccardmanual1991)
 - [Chess Card Manual](https://archive.org/details/atariportfoliochesscardmanual1991)
 - [Atari Portfolio Technical Reference Guide](https://archive.org/details/atari-portfolio-technical-reference-guide)
+- [Technical Reference Guide, full text](https://archive.org/stream/Protfolio_Technical_Reference_Guide_1st_Edition_Sep_1989/Protfolio_Technical_Reference_Guide_1st_Edition_Sep_1989_djvu.txt)
 
 ### Books
 
@@ -384,6 +385,24 @@ Work in progress.
   - [Atari-Forum](https://forum.atari-home.de/index.php?topic=12866.0) (German)
 - [Add Parallel port to serial Interface](http://www.pofowiki.de/doku.php?id=hardware:diy:sonstige:ser_erweiterung) (German)
 - An Interface for Portable Battery-Backed RAM | Circuit Cellar Ink Magazine #18
+
+### Data Transfer Tools
+
+- [Transfolio](https://github.com/skudi/transfolio): Klaus Peichl's original PC-side tool.
+- [Transfolio fork](https://github.com/LennartHennigs/transfolio): struct-based packets and file timestamps (see the timestamp bug above).
+- [PiPortfolioDaemon](https://github.com/LennartHennigs/PiPortfolioDaemon): Raspberry Pi implementation with a web UI.
+- [PofoDuino_Lite](https://github.com/peterstark-code/PofoDuino_Lite): Arduino Micro adaptation.
+- [PofoSmartCable](https://github.com/petrkr/PofoSmartCable): ESP32 Arduino library for the same protocol.
+- [POFOSCAB / PFTD](https://github.com/petrkr/POFOSCAB): a Portfolio-side TSR (`PFTD.COM`) that adds commands to the ROM server (extended list, mkdir, delete, rename, copy, clock). Tested on MAME only.
+- [Atari-Portfolio_Server](https://github.com/FutureJames/Atari-Portfolio_Server): `SERVER.COM`, a replacement for the ROM server, plus recorded ROM behaviour.
+- [atari-portfolio-ai](https://github.com/daxx2k/atari-portfolio-ai): bitmap output over the serial port (no licence).
+
+### Emulators and ROMs
+
+- [MAME `pofo.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/atari/pofo.cpp) and [`hpc101.cpp`](https://github.com/mamedev/mame/blob/master/src/devices/bus/pofo/hpc101.cpp): the Portfolio and its parallel interface in MAME.
+- [Portfoliator, hosted copy](https://portfoliator.atari.org.pl/)
+- [ROM set listing (PlanetEmu)](https://www.planetemu.net/en/rom/mame-roms-merged/pofo)
+- [Atari-Forum emulation thread](https://www.atari-forum.com/viewtopic.php?t=39773)
 
 ### Software Downloads
 
