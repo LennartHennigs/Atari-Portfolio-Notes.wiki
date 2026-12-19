@@ -27,7 +27,7 @@ L. Hennigs, 09/22
 
 - Like, and be able to use the DOS command line.
 - Some knowledge about setting up DOS and maybe some batch (.BAT) programming skills.
-- Be able to research stuff online (most sites about the Portfolio are 20ish years old).
+- Be able to research stuff online (most sites about the Portfolio are 20ish years old). Or willing to talk to an LLM. They know.
 - ...and if you want to mod an Atari Portfolio: soldering skills and fearlessness.
 
 ### Needed Hardware / Code Setup
@@ -37,7 +37,7 @@ L. Hennigs, 09/22
   - its parallel interface (that's an addon),
   - a power adapter.
 - You need the memory card to store data more permanently, as the Portfolio will lose all data shortly after its batteries die.
-- The parallel interface is the only way to (initially) copy data on the portfolio. Without it, the Portfolio is basically a pretty brick the size of a videotape.
+- The parallel interface is the only way to (initially) copy data on the portfolio. Without it, the Portfolio is basically a brownish grey brick the size of a videotape.
 - And the power adapter protects you from data loss (dying batteries) and adds convenience.
 
 ## Hardware
@@ -54,7 +54,7 @@ L. Hennigs, 09/22
 
 ### The Power Adapter
 
-- A non-standard power adapter should provide 6V and 1A
+- The power adapter should provide 6V and 1A
 - It has a 2.5mm barrel jack. The tip's polarity is positive, with GND outside.
 - Reversing the polarity will fry your Portfolio.
 
@@ -65,14 +65,38 @@ L. Hennigs, 09/22
 
 ### RAM
 
-- The Portfolio comes with 128k RAM.
-- It is mapped as drive C.
-- 4k of the RAM is taken by the display, and at least 8K is used as a ramdisk, ...
-- ...usually there is less than 100k available for programs.
-- As soon as the Portfolio loses power, all data on drive C will be lost.
-- Therefore a memory card (a drive A) is crucial for your inner peace.
-- There is a modification to extend the RAM to 512k (see below).
-- There is a memory expansion ([Memory Expander+, HPC-104](https://www.atari-computermuseum.de/hpc_peri.htm#hpc104)) that adds 256K and another memory card slot. But it's bulky and also kind of rare nowadays.
+- Most Portfolios have 128 KB of RAM. The HPC-004-512 and a hardware modification have 512 KB (see the [model table](#portfolio--bios-versions) and below).
+- 4 KB of it is used by the display.
+- The rest is split between program memory and the RAM drive `C:`. At least 8 KB goes to the drive. With the default split, less than 100 KB is left for programs.
+- `FDISK` lets you choose that split: more drive space means less program memory, and the other way round. See [First Steps with the Portfolio](#first-steps-with-the-portfolio).
+- Disk buffers also use RAM. If you get a "Memory full" error, see [The CONFIG.SYS](#the-configsys).
+- RAM is volatile: when the batteries die, everything in it is lost (see [Power](#power)).
+- Expanding it:
+  - A hardware modification extends the RAM to 512 KB (see [Hardware Mods & Hacks](#hardware-mods--hacks), "512k RAM").
+  - The Memory Expander+ ([HPC-104](https://www.atari-computermuseum.de/hpc_peri.htm#hpc104)) adds 256 KB and a second card slot. It is bulky and rare today.
+  - The apfRam APF-MaXed adds 512 KB (see [Memory Cards](#memory-cards)).
+
+### Drives
+
+- `A:` is the memory card slot. A card holds your files across power loss, as long as its own battery lasts. See [Memory Cards](#memory-cards).
+- `B:` is the second card slot of the Memory Expander+. A plain Portfolio only has `A:` and `C:`. Accessing `B:` stalls it with "Insert disk for drive B:" until you press a key (source: *Undocumented Atari Portfolio*, p. 61).
+- `C:` is the RAM drive, taken from the RAM above. Its size is set with `FDISK`, and changing it erases the drive. Everything on it is lost when the power is lost.
+- So keep your files on `A:`, and back up `A:` as well.
+
+### Memory Cards
+
+- You DO need one for backup and more permanent storage. (Or you only own pretty brick).
+- The cards are called [BEE Cards](https://en.wikipedia.org/wiki/Bee_Card) or Credit-Card Memory (CCM).
+- They are designed for MSX computers and are older (and incompatible) to PCMCIA cards.
+- They are battery-buffered SRAM cards and come in sizes from 32k - 128k.
+- Third-party cards went up to 4MB.
+- These are your "external" drives, i.e. drive A.
+- There is no way to read a BEE card with modern computers, except with the Greek-made [apfRam](https://apfram.com/) products below. (Emulators are the exception: MAME and Portfoliator load 128 KB FAT12 card images, see Emulators below.)
+- Drive `B:` is covered under [Drives](#drives).
+- But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
+- The battery in the standard cards is a CR2016 coin cell (3 V lithium, 20 mm × 1.6 mm). Replace it every 6 months or so; the card loses its data without it, so back up first. (Write the last changed battery date on the card.)
+- There used to be a "Card Reader" ([PC Card, Drive HPC-301](https://retrostuff.org/2022/10/09/atari-portfolio-pc-card-drive-hpc-301/)), but that came with its own ISA card that needs Win 9x and dedicated drivers.
+- [apfRam](https://apfram.com/) (Greece, also sold on eBay) makes new USB hardware that you can read and write from a Windows PC with their free apfRam Utility (Windows only).
 
 ### Display
 
@@ -81,26 +105,12 @@ L. Hennigs, 09/22
 - The text modes can use a virtual screen larger than 40x8 (*static*, or *tracked* where the window follows the cursor).
 - Source: Technical Reference Guide and the libPofo sources, not checked on a real Portfolio.
 
-### Memory Cards
-
-- You DO need one for backup and more permanent storage.
-- The cards are called [BEE Cards](https://en.wikipedia.org/wiki/Bee_Card) or Credit-Card Memory (CCM).
-- They are designed for MSX computers and are older (and incompatible) to PCMCIA cards.
-- They are battery-buffered SRAM cards and come in sizes from 32k - 128k.
-- Third-party cards went up to 4MB.
-- These are your "external" drives, i.e. drive A.
-- There is no way to read a BEE card with modern computers. (Emulators are the exception: MAME and Portfoliator load 128 KB FAT12 card images, see Emulators below.)
-- Drive `B:` is the second card slot of the Memory Expander+. A plain Portfolio only has `A:` and `C:`. Accessing `B:` stalls it with "Insert disk for drive B:" until you press a key (source: *Undocumented Atari Portfolio*, p. 61).
-- There used to be a "Card Reader" ([PC Card, Drive HPC-301](https://retrostuff.org/2022/10/09/atari-portfolio-pc-card-drive-hpc-301/)), but that came with its own ISA card that needs Win 9x and dedicated drivers.
-- But beware: the card's battery dies after six to nine months – thus nothing is permanent on a Portfolio.
-- The coin battery in the standard cards is a CR-2016.
-
 ### The Parallel Interface
 
 - The addon [parallel interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc101) is needed to (initially) get data on your portfolio, as it has a built-in data transfer program for the parallel port.
 - The Protocol is described on the [PofoWiki](http://www.pofowiki.de/doku.php?id=software:vorstellung:exchanges:transfolio) (German). It is not really parallel: it is a 4-wire bit-serial link (a clock and a data line per direction, 2 bits per clock edge).
 - There used to be a DOS program called `FT.COM` to transfer data but a more modern version is [Transfolio (Github)](https://github.com/skudi/transfolio) that runs on Windows, Linux and a Raspberry Pi.
-- Known bug (found by reading the source, not yet confirmed on a real Portfolio): when sending a file to the Portfolio, Transfolio's year is relative to 2000, while the Portfolio counts from 1980, so copied files get a date 20 years too early. Seconds are also not halved, as DOS stores them. Check with `DIR` after a copy.
+- Known bug: when sending a file to the Portfolio, Transfolio's year is relative to 2000, while the Portfolio counts from 1980, so copied files get a date 20 years too early. Seconds are also not halved, as DOS stores them. Check with `DIR` after a copy.
 - As parallel (D-SUB 25) ports are kind of rare nowadays, but they do allow you to send data.
 - Quirks of the Portfolio's built-in transfer server (seen in an emulator and in recordings by [FutureJames](https://github.com/FutureJames/Atari-Portfolio_Server), not checked on every BIOS version):
   - A 28,672-byte upload hangs it.
@@ -111,7 +121,7 @@ L. Hennigs, 09/22
 
 ### The Serial Interface
 
-- The [serial interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc102) is also an addon interface.
+- The [serial interface](https://www.atari-computermuseum.de/hpc_peri.htm#hpc102) is also an addon hardware interface.
 - If you want to use it for file transfer you need some terminal program on the Portfolio, as this is not preinstalled.
 - You also need to set up the data connection in the Portfolio's settings (Atari + S &rarr; RS-232 Port).
 
@@ -132,7 +142,10 @@ HPC-011 | – | 1.130 | 512 KB (unconfirmed)
 
 - The BIOS versions in this table are the commonly quoted ones. [PofoWiki](http://www.pofowiki.de/doku.php?id=hardware:orginal:zubehoer) says such tables are wrong for the HPC-004, which shipped with 1.052, 1.056 *or* 1.072. Treat the other rows as unverified and check with `VER`. BIOS 1.133 (multilanguage keyboards) is not assigned to any model above; no source says which one shipped with it.
 - The keyboard variants of the HPC-007 to HPC-010 are from the same PofoWiki list, where they are marked as unverified.
-
+- ROM dumps exist for [MAME](https://www.mamedev.org/). Look for these file names:
+  - `pofo.zip`: the Portfolio (machine `pofo`), BIOS 1.072. In a merged set it also holds the Portfolio 2 (machine `pofo2`, BIOS 1.68).
+  - `hd61830.zip`: the display chip's character ROM, which `pofo` needs too (only a bad dump exists - but it can be used and works on MAME).
+  
 ### BIOS Versions
 
 Bios Version | Comment
@@ -146,17 +159,55 @@ Bios Version | Comment
 ### How To Check your Version
 
 - Type in `VER`
+- In a batch file, use `BIOSVER.COM`: it reports the BIOS version as `ERRORLEVEL` (see [BIOSVER.COM](#biosvercom--the-bios-version-as-errorlevel) and the `TOOLS` folder of the [repository](https://github.com/LennartHennigs/Atari-Portfolio-Notes/tree/main/TOOLS)).
 
 ## Firmware, OS & Software
 
 ### Known Bugs and Updates
 
-- There is a `UPDATE.COM` program that fixes certain bugs on older firmware versions.
-- There are update programs for the older BIOS versions (`UPDT104.COM` and `UPDT107.COM`). 1.130 and later need none. Which one fits which BIOS is not documented.
-- `PORTDIV.COM` is a program that prevents the Portfolio from crashing after a "Divide by Zero" error. It is a divide-fault handler by Centennial Software Systems (1990).
+Older BIOS versions crash on a division by zero. Three small programs deal with it. They are in the [UPDATES folder](https://github.com/LennartHennigs/Atari-Portfolio-Notes/tree/main/UPDATES) of this repository.
+
+#### Which ones to run
+
+- **Run `PORTDIV.COM` and `UPDT107.COM` on BIOS 1.052, 1.056 and 1.072. Run neither on 1.130 and 1.133.**
+- `UPDT104.COM` is not needed: `UPDT107` has all its patches plus two more.
+- Start them from your `AUTOEXEC.BAT`, see [The AUTOEXEC.BAT](#the-autoexecbat). It uses `BIOSVER.COM` to skip them on newer BIOS versions.
+
+#### PORTDIV.COM
+
+- "Portfolio Divide-Fault Handler V2.0" by Centennial Software Systems (1990), a small resident program.
+- A program that divides by zero (or whose result does not fit) makes the CPU raise a divide error. On the older BIOS versions nothing handles it properly, so the Portfolio can hang and lose data.
+- `PORTDIV` hooks that error: it stays in memory, shows "Divide Fault!" and lets the Portfolio carry on.
+- Run it once per boot. If you run it again, it says "Handler already installed!".
+- From the file's text and a look at its code, not tested on a real Portfolio.
+
+#### UPDATE.COM (UPDT107.COM and UPDT104.COM)
+
 - Atari's own note (`UPDT107.TXT`, German) says that `UPDATE.COM` prevents the "division by zero" message and the data loss it can cause.
-- The [UPDATES folder](https://github.com/LennartHennigs/Atari-Portfolio-Notes/tree/main/UPDATES) of this repository has `UPDT104.COM`, `UPDT107.COM` (Atari's `UPDATE.COM`) and `PORTDIV.COM`. Which update fits which BIOS is not documented there.
-- Call both programs in your `AUTOEXEC.BAT`.
+- It ships in two builds, `UPDT104.COM` and `UPDT107.COM`. `UPDT107` has all patches of `UPDT104` plus two more (INT 13h and INT 24h).
+- It patches BIOS interrupt vectors. Each patch installs only on BIOS versions below its own limit (1.040 to 1.090), so the program does nothing on newer BIOS.
+- The division fix is probably the one that wraps INT 4Ah (BIOS below 1.080) with a temporary divide-error handler.
+- The table shows what it patches (from a disassembly, not tested on a real Portfolio).
+
+Interrupt | What it does | Applies to BIOS below | UPDT104 | UPDT107
+--- | --- | --- | --- | ---
+INT 05h (Print Screen) | Replaces Print Screen: reads every screen cell through INT 10h and sends it to the printer line by line, control characters as spaces. | 1.060 | ✓ | ✓
+INT 08h (timer) | Saves one byte from address `0000:8030` (a hardware area), then calls the original. | 1.070 | ✓ | ✓
+INT 08h (timer) | Pulses bit 4 of port `8050h` (and sets bits in `8051h`) after the original. A hardware workaround. | 1.052 | ✓ | ✓
+INT 09h (keyboard) | Saves one byte from address `0000:8030`, then calls the original. | 1.070 | ✓ | ✓
+INT 09h (keyboard) | Same pulse on ports `8050h`/`8051h` as the timer. | 1.052 | ✓ | ✓
+INT 13h (disk) | If the caller is ROM address `FF00:02CF`, sets a byte on the caller's stack to 1, then calls the original. | 1.060 | – | ✓
+INT 15h (system services) | Hardware workaround on port `8050h` (clears bit 4) when flags at `0000:0525` are set. | 1.052 | ✓ | ✓
+INT 15h (system services) | Pulse on bit 4 of port `8050h`, only when SS is `0040`. | 1.040 | ✓ | ✓
+INT 17h (printer) | Waits up to 65,536 polls for the printer to be ready before printing a character, to avoid lost characters. | 1.060 | ✓ | ✓
+INT 21h, function 26h (create PSP) | Recalculates the "bytes available in segment" fields of the new program header (max. 64 KB). | 1.080 | ✓ | ✓
+INT 21h, function 3Fh (read) | For one device type, trims a stray space before the CR in the data read. | 1.080 | ✓ | ✓
+INT 24h (critical error) | Calls INT 61h function 2401h before and after the original handler. Purpose unknown. | 1.090 | – | ✓
+INT 2Ah (DOS hook) | If a stack parameter is 3Fh, writes FFh to a flag byte at `03BF`. Purpose unclear. | 1.060 | ✓ | ✓
+INT 4Ah (user alarm) | Installs a temporary divide-error handler around the original routine. Probably the division-by-zero fix Atari mentions. | 1.080 | ✓ | ✓
+INT 61h (BIOS services) | Saves the same byte at `0000:8030` for function 2Dh; a restore routine is registered too. | 1.070 | ✓ | ✓
+
+Interrupt names are the standard PC ones, see [Ralf Brown's interrupt list](https://www.ctyme.com/rbrown.htm). Patches "below 1.052" or "below 1.040" apply to no known release. Port and address meanings are guesses.
 
 ### The CONFIG.SYS
 
@@ -170,6 +221,9 @@ Bios Version | Comment
     COUNTRY=049
     ```
 
+- `FILES=` is how many files DOS can have open at the same time. Each one costs a little RAM.
+- `BUFFERS=` is how many disk buffers DOS keeps in RAM (one buffer holds one disk sector, about 0.5 KB, plus a small header). More buffers speed up disk access, but on a Portfolio they eat scarce RAM, which is why fewer buffers fix "Memory full".
+- `COUNTRY=` sets date, time and currency formats and the character table (049 is Germany).
 - Adjust the country code to your liking.
 - If you get a "Memory full" error try adjusting the buffers to `BUFFERS=8` and reboot
 
@@ -190,7 +244,7 @@ cls
 app
 ```
 
-- `UPDT107` (Atari's `UPDATE`, see above) and `PORTDIV` are only for the older BIOS versions (1.052 and 1.072, see the table above) and must not run on 1.130. `BIOSVER.COM` (below) lets the batch file decide.
+- `UPDT107` (Atari's `UPDATE`, see above) and `PORTDIV` are only for the older BIOS versions (1.052, 1.056 and 1.072, see the table above) and must not run on 1.130. `BIOSVER.COM` (below) lets the batch file decide.
 - If you do not want to use `BIOSVER.COM`, check `VER` once by hand and keep only the lines your version needs.
 
 ### BIOSVER.COM – the BIOS version as ERRORLEVEL
@@ -222,8 +276,13 @@ Work in progress.
   - `VER`
   - `OFF` &rarr; turns off the display
   - `APP` &rarr; shows the main menu (similar to Atari + Z)
-- There is no [INT 08H: Timer Interrupt](http://www.techhelpmanual.com/105-int_08h__timer_interrupt.html) on the Portfolio, and no `INT 15H`. `INT 1AH` only supports the functions `00H` to `07H`.
-- The clock is not a separate chip: the time is kept in RAM and advanced by a 2 Hz NMI. `INT 21H` (`2BH`/`2DH`) and `INT 1AH` set the same clock. It is lost with the RAM, so set `DATE` and `TIME` again after every power loss (checked on the real ROM in an emulator, not on a real Portfolio).
+- Besides the PC-style BIOS calls (`INT 10H`, `11H`, `16H`, `1AH`, `21H`), the Portfolio has its own services on `INT 60H` and `INT 61H`. Example: the display is only redrawn when a program asks for it with `INT 61H`, `AH=12H` (see Display). [libPofo](https://github.com/Stefanie80/libPofo) wraps all of these calls for C programs (also listed under Programming Tools).
+- There is no [INT 08H: Timer Interrupt](http://www.techhelpmanual.com/105-int_08h__timer_interrupt.html) on the Portfolio, and no [INT 15H: System Services](https://www.ctyme.com/intr/int-15.htm) (cassette, memory and power functions on a PC). [INT 1AH: Time of Day](https://www.ctyme.com/intr/int-1a.htm) only supports the functions `00H` to `07H`.
+- The clock is not a separate chip. The time is kept in RAM and advanced by an NMI that fires 2 times per second (2 Hz).
+  - NMI means "non-maskable interrupt": a CPU interrupt that software cannot switch off, so the Portfolio can rely on it to count time.
+  - A standard IBM PC counts time differently: its timer chip fires INT 08H about 18.2 times per second.
+  - The Portfolio's tick is therefore much slower and works differently. PC programs that rely on the PC timer (delay loops, timing, animation speed, or hooking INT 08H) can run at the wrong speed or break. See the INT 08H note above.
+  - `INT 21H` (`2BH`/`2DH`) and `INT 1AH` set the same clock. It is lost with the RAM, so set `DATE` and `TIME` again after every power loss (checked on the real ROM in an emulator, not on a real Portfolio).
 
 ### Turning it on
 
